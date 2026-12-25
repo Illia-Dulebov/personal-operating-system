@@ -3,20 +3,17 @@
 ## Project Brief & AI-Assisted Development Learning Plan
 
 **Status:** Revised project charter  
-**Purpose:** Build a useful personal life-management application while deliberately developing the skills required to lead AI-assisted software development.
+**Purpose:** Use a Personal Operating System project to practice thoughtful software design and effective AI-assisted development while building useful software incrementally.
 
 ---
 
 ## 1. Executive summary
 
-The project is a **Personal Operating System (Personal OS)**: a personal life-management application that connects meaningful goals, projects, tasks, time commitments, notes, and supporting resources.
+The project is a **Personal Operating System (Personal OS)**: a personal application that can grow by adding useful capabilities over time.
 
-The product should help one person organize and understand interconnected parts of their life. It should not become a collection of unrelated trackers or an attempt to record every possible activity.
+The product is a practical setting for learning to design software with meaningful components, clear responsibilities, and changeable boundaries. The engineering learning outcome is central: become better at reasoning about systems and directing AI-assisted work while retaining understanding, judgment, and ownership.
 
-The project has two equally important outcomes:
-
-1. **Product outcome:** Build a coherent, useful application that can grow incrementally.
-2. **Learning outcome:** Become substantially better at using AI coding tools while retaining engineering judgment, understanding, and ownership.
+Dart and Flutter are the current tools. The design principles and skills should transfer to other languages and platforms.
 
 The learning approach should be deliberately incremental. **Start with one AI coding agent and a simple, understandable workflow.** Introduce more advanced techniques—such as MCP integrations, specialized agents, parallel execution, and automated workflows—only when there is a concrete use case and the fundamentals are working reliably.
 
@@ -89,18 +86,9 @@ Technical experiments are welcome, but they should be identified as learning exp
 
 The full Personal OS vision is intentionally broad. It is **not** the initial implementation scope.
 
-The first milestone should contain the smallest useful workflow that can validate the product direction and provide a complete engineering learning cycle.
+The first feature is a deliberately small system-design exercise around two related concepts: Goals and Tasks. A Goal owns many Tasks. The initial capability is CRUD for both, with local persistence as the first implementation.
 
-A reasonable candidate is:
-
-1. Create and edit a project.
-2. Create tasks belonging to that project.
-3. Update task status.
-4. View project tasks and their current status.
-5. Persist the data locally.
-6. Validate important behavior with automated tests.
-
-This is a starting proposal, not a finalized requirement. Discovery should confirm the exact workflow and acceptance criteria before implementation.
+The focus is on core models, invariants, boundaries, and simple contracts—not UI or a complete product workflow. Design enough to start implementing a useful slice, then learn from the code and refine the design.
 
 ### Scope rules
 
@@ -517,7 +505,11 @@ Potential areas to explore progressively:
 
 These are potential learning areas, not a required technology checklist.
 
-The initial technical stack remains open. Flutter is a natural client candidate given the developer's experience, but persistence, backend, architecture, and deployment decisions should be made through small experiments and explicit trade-off analysis.
+Dart and Flutter are the current implementation tools. The overall architecture is intentionally undecided and will be selected in a separate scope. For the first feature, begin by designing core models, boundaries, and simple contracts without requiring a particular architecture.
+
+Use abstractions where they create a meaningful seam. The first persistence implementation will be local; a future implementation should be able to satisfy the same contract so storage-specific changes remain localized. The contract must make behavior clear enough for implementations to be interchangeable. Combining sources of truth, backup, replication, synchronization, and conflict handling are future concerns, not current design requirements.
+
+“Good” or “ideal” code means clear, understandable design that handles known needs and makes likely changes local. SOLID, GRASP, and GoF patterns are tools for reasoning about design problems, not a checklist or a reason to add speculative abstractions.
 
 The project should follow a zero-budget approach where practical. Prefer local, free, or open-source tools. Do not introduce paid dependencies without understanding and approving their alternatives and ongoing costs.
 
@@ -616,38 +608,33 @@ Potential product improvements:
 
 ## 13. Decisions intentionally left open
 
-These should be resolved through discovery and small experiments:
+These should be resolved when they become necessary for the next implementation slice:
 
-- Exact first-release feature set.
-- Initial domain model.
-- Client scope and UI direction.
-- State management and application architecture.
-- Persistence technology.
-- Whether a backend is needed initially.
-- Testing frameworks and test distribution.
-- Initial AI coding agent and model.
-- Repository-specific instruction format.
-- Backup and export strategy.
-- Future MCP integrations and other advanced tooling.
+- Exact fields and invariants for Goal and Task.
+- Behavior of deleting a Goal that owns Tasks.
+- The smallest useful contracts for CRUD and persistence.
+- Initial local persistence implementation.
+- Overall application architecture and state management.
+- How future persistence implementations may work together.
+- UI direction and feature interactions.
+- Testing approach and distribution.
+- Future AI tooling and integrations.
 
-The developer's existing Flutter experience is a starting point, not a reason to force every technical choice.
+Do not resolve future concerns before a concrete requirement makes them relevant.
 
 ---
 
 ## 14. Immediate next steps
 
-The next activity should be discovery, not broad implementation.
+The next activity is to design and implement the first small Goal–Task slice.
 
-1. Confirm the primary problem the Personal OS should solve.
-2. Choose one small end-to-end workflow.
-3. Describe realistic user scenarios.
-4. Define the behavior and acceptance criteria.
-5. Identify the concepts and relationships required.
-6. Choose a minimal technical approach.
-7. Establish a simple workflow with one AI coding agent.
-8. Implement, test, review, and retrospect on the first increment.
+1. Identify the minimum model rules needed for Goal and Task.
+2. Propose simple contracts for CRUD and local persistence.
+3. Discuss alternatives and trade-offs where a decision matters.
+4. Implement a bounded slice and review the changes together.
+5. Use what the implementation teaches us to choose the next slice.
 
-At the end of this process, there should be a small approved milestone—not a large architecture or a complete roadmap of features.
+Keep context and planning small enough to support implementation rather than postpone it.
 
 ---
 
