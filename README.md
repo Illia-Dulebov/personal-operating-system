@@ -1,43 +1,30 @@
 # Personal Operating System
 
-Personal Operating System (Personal OS) is a personal life-management app for keeping meaningful efforts moving. It brings goals and their tasks together so you can see your progress and choose what to work on next.
+Personal Operating System (Personal OS) is a personal application that can grow through useful capabilities added incrementally. Its product vision and learning goals are described in [docs/project_and_learning_plan.md](docs/project_and_learning_plan.md).
 
-Examples include building a pet project, searching for work, or learning a tool, programming language, or spoken language.
+## Current focus: Goal–Task design
 
-## First feature: Goals and Task Dashboard
+The first feature is a small design and implementation exercise:
 
-The first feature is a dashboard for multiple goals. Each goal has a required name, an optional desired outcome, and tasks with statuses, optional due dates, and optional notes.
+- A **Goal** owns a collection of **Tasks**.
+- A **Task** belongs to one **Goal**.
+- The initial capability is create, read, update, and delete (CRUD) for both.
+- Local persistence is the first implementation.
+- The current focus is models, invariants, boundaries, and contracts. UI and additional product behavior are out of scope for this design exercise.
 
-The dashboard will:
+The agreed scope and current open design questions are in [docs/goal_task_feature.md](docs/goal_task_feature.md). Resolve those questions when needed for the next implementation slice; do not assume fields, deletion behavior, persistence technology, or overall architecture before they are discussed.
 
-- Show active and paused goals in creation order.
-- Group a shared task list by active goal.
-- Let you manually order tasks within each goal.
-- Show progress based on completed tasks; tasks count equally.
-- Keep completed tasks visible so progress is easy to review.
-- Show tasks due today on an in-app reminders screen.
-- Offer to complete a goal when all its tasks are done.
+## Development approach
 
-The initial experience is intended to work offline with local data. Due dates are optional and do not reorder tasks. The first release does not include device notifications, goal deadlines, file attachments, effort estimates, company-specific job tracking, accounts, or synchronization.
-
-The detailed agreed behavior and scope are in [the first feature context](docs/personal_operating_system_first_feature_context.md).
+Work in small, reviewable increments. Make requirements and acceptance criteria explicit, discuss consequential design trade-offs, implement a bounded slice, and verify its behavior before choosing the next one. The developer remains responsible for product and engineering decisions. Prefer useful boundaries and understandable code over speculative architecture.
 
 ## Development
 
-This project uses Flutter. To run it locally:
+This project uses Flutter and Dart. To get dependencies and run the app locally:
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-The initial persistence approach is still to be confirmed during implementation. Keep the first version simple and local; backend services and synchronization are future possibilities, not current requirements.
-
-## Product and learning goals
-
-This project has two aims:
-
-1. Build a useful, coherent personal organization app.
-2. Practice turning product needs into requirements, making engineering decisions, directing AI-assisted development, and verifying the resulting work.
-
-The workflow should start small: define observable behavior, implement a bounded increment, review and verify it, then reflect before expanding scope.
+The persistence implementation and overall application architecture are intentionally undecided and should be chosen to satisfy the first feature's concrete requirements.
